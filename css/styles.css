@@ -2100,36 +2100,38 @@ body {
 }
 
 
-/* 42. Spotify profile — Contacts room only */
-.spotify-profile {
+/* 42. Social profiles — Contacts room only */
+.social-profiles {
     position: absolute;
     z-index: 3;
     left: 50%;
     top: calc((50% - var(--center-gap) / 2) / 2);
-    display: grid;
-    place-items: center;
-    width: clamp(44px, 13dvh, 100px);
-    aspect-ratio: 1;
-    padding: 8px;
-    background: #000;
-    border-radius: 50%;
-    color: #1ed760;
-    transform: translate(-50%, -50%) rotate(-17deg);
-    transition: filter .25s ease, transform .25s ease;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    gap: clamp(10px, 4vw, 36px);
     pointer-events: none;
 }
-.spotify-profile svg { display: block; width: 100%; height: auto; }
-#room-10:checked ~ .room-layer .spotify-profile {
-    pointer-events: auto;
+.social-profile {
+    display: grid;
+    place-items: center;
+    width: clamp(32px, min(18vw, 13dvh), 100px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    transform: rotate(var(--tilt));
+    transition: transform .25s ease, filter .25s ease;
+    pointer-events: none;
 }
-.spotify-profile:focus-visible { outline: 3px solid white; outline-offset: 5px; }
+.social-profile svg { display: block; width: 100%; height: auto; }
+.spotify-profile { --tilt: -17deg; color: #1ed760; background: #000; padding: clamp(3px, 1dvh, 8px); }
+.telegram-profile { --tilt: 13deg; color: #229ed9; }
+.reddit-profile { --tilt: 23deg; color: #ff4500; }
+#room-10:checked ~ .room-layer .social-profile { pointer-events: auto; }
+.social-profile:focus-visible { outline: 3px solid white; outline-offset: 5px; }
 @media (hover: hover) and (pointer: fine) {
-    .spotify-profile:hover {
-        transform: translate(-50%, -50%) rotate(-8deg) scale(1.08);
-        filter: drop-shadow(0 0 12px rgba(30, 215, 96, .55));
-    }
-    .site-shell:has(.letter:hover) .spotify-profile { pointer-events: none !important; }
+    .social-profile:hover { transform: rotate(0deg) scale(1.1); filter: drop-shadow(0 0 12px currentColor); }
+    .site-shell:has(.letter:hover) .social-profile { pointer-events: none !important; }
 }
 @media (prefers-reduced-motion: reduce) {
-    .spotify-profile { transition: none; }
+    .social-profile { transition: none; }
 }
