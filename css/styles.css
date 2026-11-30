@@ -2098,3 +2098,38 @@ body {
     .contacts-room .room-number, .contacts-room .room-content p { display: none; }
     .contact-link { padding: 5px 12px; }
 }
+
+
+/* 42. Spotify profile — Contacts room only */
+.spotify-profile {
+    position: absolute;
+    z-index: 3;
+    left: 50%;
+    top: calc((50% - var(--center-gap) / 2) / 2);
+    display: grid;
+    place-items: center;
+    width: clamp(44px, 13dvh, 100px);
+    aspect-ratio: 1;
+    padding: 8px;
+    background: #000;
+    border-radius: 50%;
+    color: #1ed760;
+    transform: translate(-50%, -50%) rotate(-17deg);
+    transition: filter .25s ease, transform .25s ease;
+    pointer-events: none;
+}
+.spotify-profile svg { display: block; width: 100%; height: auto; }
+#room-10:checked ~ .room-layer .spotify-profile {
+    pointer-events: auto;
+}
+.spotify-profile:focus-visible { outline: 3px solid white; outline-offset: 5px; }
+@media (hover: hover) and (pointer: fine) {
+    .spotify-profile:hover {
+        transform: translate(-50%, -50%) rotate(-8deg) scale(1.08);
+        filter: drop-shadow(0 0 12px rgba(30, 215, 96, .55));
+    }
+    .site-shell:has(.letter:hover) .spotify-profile { pointer-events: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .spotify-profile { transition: none; }
+}
