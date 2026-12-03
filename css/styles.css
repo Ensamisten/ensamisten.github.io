@@ -2138,3 +2138,41 @@ body {
 
 /* Snapchat profile */
 .snapchat-profile { --tilt: -12deg; color: #fffc00; }
+
+/* 43. SoundCloud — second row above the wordmark */
+.social-profiles {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    justify-items: center;
+    gap: clamp(5px, 1.5dvh, 14px) clamp(8px, 3vw, 28px);
+}
+.social-profile { width: clamp(26px, min(15vw, 9dvh), 85px); }
+.soundcloud-profile { grid-column: 1 / -1; --tilt: -9deg; color: #ff5500; }
+
+/* 44. Desktop hover navigation: the visible room retains hover
+   while the pointer is over its background or contents. */
+@media (hover: hover) and (pointer: fine) {
+    .room-layer .room { pointer-events: auto; }
+    .site-shell:has(.room:hover) .room-layer { display: block; }
+    .site-shell:not(:has(.letter:hover)) .room-layer .room:hover { display: block; }
+    .site-shell:has(.room:hover):not(:has(.letter:hover)) .room-layer .room:not(:hover) { display: none; }
+    .site-shell:has(.room:hover, .letter:hover) .wordmark { color: white; }
+    .site-shell:has(.room:hover, .letter:hover) .instruction { visibility: hidden; opacity: 0; }
+    .site-shell:has(.room:hover, .letter:hover, .home-controls:hover) .home-controls { display: block; }
+    .site-shell:has(.room-10:hover) .social-profile,
+    .site-shell:has(.room-10:hover) .contact-link { pointer-events: auto; }
+    .site-shell:has(.home-controls:hover) .room-layer { display: none !important; }
+    .site-shell:has(.home-controls:hover) .wordmark { color: var(--homepage-color) !important; }
+    .site-shell:has(.home-controls:hover) .close-room { color: #333; border-color: #333; }
+    .site-shell:has(.room-1:hover):not(:has(.letter:hover)) .letter[data-room="1"] { color: var(--accent-color); }
+    .site-shell:has(.room-2:hover):not(:has(.letter:hover)) .letter[data-room="2"] { color: var(--accent-color); }
+    .site-shell:has(.room-3:hover):not(:has(.letter:hover)) .letter[data-room="3"] { color: var(--accent-color); }
+    .site-shell:has(.room-4:hover):not(:has(.letter:hover)) .letter[data-room="4"] { color: var(--accent-color); }
+    .site-shell:has(.room-5:hover):not(:has(.letter:hover)) .letter[data-room="5"] { color: var(--machine-accent); }
+    .site-shell:has(.room-6:hover):not(:has(.letter:hover)) .letter[data-room="6"] { color: var(--accent-color); }
+    .site-shell:has(.room-7:hover):not(:has(.letter:hover)) .letter[data-room="7"] { color: var(--accent-color); }
+    .site-shell:has(.room-8:hover):not(:has(.letter:hover)) .letter[data-room="8"] { color: var(--accent-color); }
+    .site-shell:has(.room-9:hover):not(:has(.letter:hover)) .letter[data-room="9"] { color: var(--accent-color); }
+    .site-shell:has(.room-10:hover):not(:has(.letter:hover)) .letter[data-room="10"] { color: #a5a0ff; }
+    .site-shell:has(.room:hover):not(:has(.letter:hover)) .letter:not(:hover) span { transform: none !important; }
+}
