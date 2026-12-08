@@ -2177,19 +2177,20 @@ body {
     .site-shell:has(.room:hover):not(:has(.letter:hover)) .letter:not(:hover) span { transform: none !important; }
 }
 
-/* 45. Four evenly spaced icons, with SoundCloud centered below. */
+
+/* 45. Social icons: four on top, three centered below. */
 .social-profiles {
-    --social-size: clamp(24px, min(15vw, 9dvh), 85px);
-    --social-gap: clamp(12px, 4vw, 32px);
+    --social-gap: clamp(8px, 4vw, 32px);
+    --social-size: min(15vw, 9dvh, 85px, calc((100vw - 24px - 3 * var(--social-gap)) / 4));
     display: grid !important;
-    grid-template-columns: repeat(4, var(--social-size)) !important;
+    grid-template-columns: repeat(8, minmax(0, 1fr)) !important;
     grid-template-rows: repeat(2, var(--social-size));
-    justify-items: center;
-    align-items: center;
-    column-gap: var(--social-gap);
-    row-gap: clamp(12px, 2dvh, 24px);
     width: calc(4 * var(--social-size) + 3 * var(--social-gap));
     max-width: calc(100vw - 24px);
+    column-gap: 0;
+    row-gap: clamp(12px, 2dvh, 24px);
+    justify-items: center;
+    align-items: center;
 }
 .social-profiles > .social-profile {
     box-sizing: border-box;
@@ -2200,42 +2201,14 @@ body {
     max-width: 100%;
 }
 .social-profiles > .social-profile svg {
-    width: 100%;
-    height: 100%;
-    min-width: 0;
-    min-height: 0;
+    width: 100%; height: 100%; min-width: 0; min-height: 0;
 }
-.social-profiles > .soundcloud-profile {
-    grid-column: 2 !important;
-    grid-row: 2 !important;
-    justify-self: center;
-}
-@media (max-width: 480px) {
-    .social-profiles {
-        --social-size: min(15vw, 9dvh, 64px);
-        --social-gap: 4vw;
-    }
-}
-
-/* 46. REALITY — centered second row with SoundCloud. */
 .reality-profile { --tilt: 12deg; color: #ffffff; }
-.social-profiles {
-    --social-gap: clamp(8px, 4vw, 32px);
-    --social-size: clamp(0px, min(15vw, 9dvh, 85px, calc((100vw - 24px - 3 * var(--social-gap)) / 4)), 85px);
-}
-.social-profiles > .soundcloud-profile {
-    grid-column: 2 !important;
-    grid-row: 2 !important;
-}
-.social-profiles > .reality-profile {
-    grid-column: 3 !important;
-    grid-row: 2 !important;
-}
-
-/* 47. Explicit placement of all six social icons. */
-.social-profiles > .spotify-profile { grid-column: 1 !important; grid-row: 1 !important; }
-.social-profiles > .telegram-profile { grid-column: 2 !important; grid-row: 1 !important; }
-.social-profiles > .reddit-profile { grid-column: 3 !important; grid-row: 1 !important; }
-.social-profiles > .snapchat-profile { grid-column: 4 !important; grid-row: 1 !important; }
-.social-profiles > .soundcloud-profile { grid-column: 2 !important; grid-row: 2 !important; }
-.social-profiles > .reality-profile { grid-column: 3 !important; grid-row: 2 !important; }
+.revolut-profile { --tilt: -14deg; color: #ffffff; }
+.social-profiles > .spotify-profile { grid-column: 1 / span 2; grid-row: 1; }
+.social-profiles > .telegram-profile { grid-column: 3 / span 2; grid-row: 1; }
+.social-profiles > .reddit-profile { grid-column: 5 / span 2; grid-row: 1; }
+.social-profiles > .snapchat-profile { grid-column: 7 / span 2; grid-row: 1; }
+.social-profiles > .soundcloud-profile { grid-column: 2 / span 2; grid-row: 2; }
+.social-profiles > .reality-profile { grid-column: 4 / span 2; grid-row: 2; }
+.social-profiles > .revolut-profile { grid-column: 6 / span 2; grid-row: 2; }
