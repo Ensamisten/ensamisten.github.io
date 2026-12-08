@@ -2147,7 +2147,7 @@ body {
     gap: clamp(5px, 1.5dvh, 14px) clamp(8px, 3vw, 28px);
 }
 .social-profile { width: clamp(26px, min(15vw, 9dvh), 85px); }
-.soundcloud-profile { grid-column: 1 / -1; --tilt: -9deg; color: #ff5500; }
+.soundcloud-profile { --tilt: -9deg; color: #ff5500; }
 
 /* 44. Desktop hover navigation: the visible room retains hover
    while the pointer is over its background or contents. */
@@ -2206,7 +2206,7 @@ body {
     min-height: 0;
 }
 .social-profiles > .soundcloud-profile {
-    grid-column: 1 / -1 !important;
+    grid-column: 2 !important;
     grid-row: 2 !important;
     justify-self: center;
 }
@@ -2231,3 +2231,11 @@ body {
     grid-column: 3 !important;
     grid-row: 2 !important;
 }
+
+/* 47. Explicit placement of all six social icons. */
+.social-profiles > .spotify-profile { grid-column: 1 !important; grid-row: 1 !important; }
+.social-profiles > .telegram-profile { grid-column: 2 !important; grid-row: 1 !important; }
+.social-profiles > .reddit-profile { grid-column: 3 !important; grid-row: 1 !important; }
+.social-profiles > .snapchat-profile { grid-column: 4 !important; grid-row: 1 !important; }
+.social-profiles > .soundcloud-profile { grid-column: 2 !important; grid-row: 2 !important; }
+.social-profiles > .reality-profile { grid-column: 3 !important; grid-row: 2 !important; }
