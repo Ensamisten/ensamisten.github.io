@@ -2216,3 +2216,18 @@ body {
         --social-gap: 4vw;
     }
 }
+
+/* 46. REALITY — centered second row with SoundCloud. */
+.reality-profile { --tilt: 12deg; color: #ffffff; }
+.social-profiles {
+    --social-gap: clamp(8px, 4vw, 32px);
+    --social-size: clamp(0px, min(15vw, 9dvh, 85px, calc((100vw - 24px - 3 * var(--social-gap)) / 4)), 85px);
+}
+.social-profiles > .soundcloud-profile {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+}
+.social-profiles > .reality-profile {
+    grid-column: 3 !important;
+    grid-row: 2 !important;
+}
