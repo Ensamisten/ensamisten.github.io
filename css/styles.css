@@ -2224,7 +2224,7 @@ body {
 /* 47. BandLab profile */
 .bandlab-profile { --tilt: 15deg; color: #f12c36; }
 
-/* 48. Centered 4–3–2 social layout (third row currently has one icon). */
+/* 48. Centered 4–3–2 social layout. */
 .social-profiles {
     --social-gap: clamp(6px, 2.5vw, 20px);
     --social-row-gap: clamp(4px, 1.2dvh, 12px);
@@ -2245,3 +2245,6 @@ body {
 .social-profiles > .social-profile:nth-child(8) { grid-area: 3 / 4 / 4 / 6; }
 .social-profiles:has(> .social-profile:nth-child(9)) > .social-profile:nth-child(8) { grid-area: 3 / 3 / 4 / 5; }
 .social-profiles > .social-profile:nth-child(9) { grid-area: 3 / 5 / 4 / 7; }
+
+/* 49. Roblox profile */
+.roblox-profile { --tilt: -10deg; color: #ffffff; }
