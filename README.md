@@ -4,7 +4,7 @@
 
 **Ten letters. Ten rooms. One world.**
 
-*A personal corner of the internet, where every letter is a doorway.*
+*A personal corner of the internet, where every letter is a room.*
 
 [✦ Enter Ensamisten ✦](https://ensamisten.github.io/)
 
@@ -12,7 +12,7 @@
 
 ---
 
-## ✨ A website with ten doors
+## ✨ A website with ten room
 
 Ensamisten is my personal website, designed like a digital house. Instead of a traditional navigation menu, the name **Ensamisten** itself is the navigation.
 
